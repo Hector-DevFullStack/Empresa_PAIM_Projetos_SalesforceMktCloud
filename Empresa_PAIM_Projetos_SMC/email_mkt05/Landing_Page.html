@@ -1,0 +1,384 @@
+<!-- HTML de Dentro do Bloco CloudPage para rodar o AMPScript-->
+%%[
+VAR @Email, @SubscriberKey, @Telefone, @Enviado, @UpsertStatus, @DebugMessage
+
+SET @Enviado = false
+
+/* 1. Captura de Parâmetros da URL (CTA) e Formulário */
+SET @Email = RequestParameter("EmailAddress")
+SET @SubscriberKey = RequestParameter("SubscriberKey")
+SET @Telefone = RequestParameter("Telefone")
+
+/* 2. Regra de Negócio: Se SubscriberKey estiver vazio, assume o Email como valor */
+IF EMPTY(@SubscriberKey) AND NOT EMPTY(@Email) THEN
+    SET @SubscriberKey = @Email
+ENDIF
+
+/* 3. Condição de Envio: Email e Telefone são obrigatórios */
+IF NOT EMPTY(@Email) AND NOT EMPTY(@Telefone) THEN
+
+    /* 4. Upsert na DE cloudpage_coleta_migracao_ENGIE_2025 */
+    /* Chave Primária definida como: email */
+    SET @UpsertStatus = UpsertData(
+        "cloudpage_coleta_migracao_ENGIE_2025", 
+        1, 
+        "email", @Email,
+        "telefone", @Telefone,
+        "SubscriberKey", @SubscriberKey,
+        "DataRegistro", Now()
+    )
+
+    IF @UpsertStatus == 1 THEN
+        SET @Enviado = true
+    ELSE
+        SET @DebugMessage = "Erro ao processar os dados na base. Verifique os campos da DE."
+    ENDIF
+
+ELSEIF EMPTY(@Email) THEN
+    SET @DebugMessage = "Erro: Identificação do usuário (E-mail) não encontrada."
+
+ELSEIF EMPTY(@Telefone) THEN
+    SET @DebugMessage = "Por favor, insira um número de telefone válido."
+ENDIF
+]%%
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENGIE Brasil</title>
+
+<style>
+html, body, .layout-canvas-g, .section, .columns, .area {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.area {
+  display: flex;
+  align-items: stretch;
+  width: 100vw !important;
+  margin-left: calc(-50vw + 50%) !important;
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #002060;
+  background-image: url('https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/dfdb5453-79ac-4e1a-a002-13872b63eba7.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.left-inner {
+  padding: 70px 60px 70px 90px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.18;
+  margin: 0 0 25px 0;
+  color: #ffffff;
+}
+
+.barra {
+  height: 20px;
+  width: 510px;
+  margin: 0 0 40px -120px;
+  background: linear-gradient(to right, #00A8E0, #6FC067);
+}
+
+.text-block {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.form-wrapper {
+  max-width: 360px;
+}
+
+#smartcapture-block-6ioguyaitjt input[type="tel"] {
+  width: calc(100% - 0px);
+  padding: 16px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+#smartcapture-block-6ioguyaitjt .sc-button {
+  width: calc(100% - 50px);
+  background-color: #009DDC !important;
+  color: #fff !important;
+  font-size: 18px;
+  padding: 16px;
+  border: none;
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  overflow: hidden;
+  width: 100vw !important;
+  margin-left: calc(-50vw + 50%) !important;
+}
+
+.img-desktop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.img-mobile {
+  display: none;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+  scale: 1.16;
+}
+
+@media (max-width: 768px) {
+  .area {
+    flex-direction: column;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .right {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .left {
+    height: auto !important;
+  }
+  .left-inner {
+    padding: 40px 30px;
+  }
+  .barra {
+    width: 60%;
+    margin-left: -30px;
+  }
+  .img-mobile {
+    display: block;
+  }
+  .img-desktop {
+    display: none;
+  }
+}
+
+/* 🔒 CONTROLE VISUAL SEM QUEBRAR LAYOUT */
+.form-wrapper { display: %%=IIF(@Enviado==true,"none","block")=%%; }
+.mensagem-sucesso { display: %%=IIF(@Enviado==true,"block","none")=%%; }
+</style>
+
+<div class="area">
+  <div class="left">
+    <div class="left-inner">
+
+      <h1>ÚLTIMA OPORTUNIDADE<br>PARA MIGRAR EM 2025</h1>
+      <div class="barra"></div>
+
+      <img class="img-mobile" src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/cb7a54fa-79d7-4575-94ca-7b0f6282045b.png"><br><br>
+
+      <div class="text-block">
+        Com a ENGIE você pode ter uma <strong>economia<br>de até 6 faturas na sua conta de luz.</strong><br><br>
+        Informe seu telefone celular e entre <br>em contato com nossos especialistas.
+      </div>
+
+      <div class="form-wrapper">
+        <form id="smartcapture-block-6ioguyaitjt" method="post" action="%%=RequestParameter('PAGEURL')=%%">
+          <input type="tel" name="Telefone" id="Telefone" placeholder="(XX) XXXXX-XXXX" required="">
+          <button type="submit" class="sc-button">SOLICITAR CONTATO</button>
+        </form>
+      </div>
+
+      <div class="mensagem-sucesso" style="font-size:18px;color:#ffffff;padding:25px;">
+        <strong>
+          Agradecemos seu interesse<br>
+          em ser parceiro da ENGIE.<br>
+        </strong><br>
+        Em breve, nossa equipe entrará em contato com você!
+      </div>
+
+    </div>
+  </div>
+
+  <div class="right">
+    <img class="img-desktop" src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/77fd61c4-7779-4006-8dd3-850c6d01a465.png">
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const telefoneInput = document.getElementById("Telefone");
+    if (!telefoneInput) return;
+
+    // 1. Lógica de limpeza e limitação de 11 dígitos (enquanto o usuário digita)
+    telefoneInput.addEventListener("input", function () {
+        // Remove tudo que não for dígito e limita a 11 caracteres
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0,11);
+    });
+
+    // 2. Lógica de validação final no envio (submit)
+    telefoneInput.closest('form').addEventListener("submit", function (e) {
+        // Pega o valor, remove caracteres não numéricos e espaços
+        const tel = telefoneInput.value.replace(/[^0-9]/g, "").trim();
+        
+        if (tel.length !== 11) {
+            e.preventDefault(); // Impede o envio para o servidor
+            alert("Por favor, preencha o telefone com 11 dígitos (DDD + 9 dígitos).");
+            return false;
+        }
+        // Se tiver 11 dígitos, o formulário é enviado e o AMPScript tenta o UpsertDE.
+    });
+});
+</script>
+
+<!-- HTML do Bloco CloudPage -->
+<!DOCTYPE html> 
+<html>
+<head>
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/86693ddd-619e-4f23-a7e1-cb50683a88b3.png">
+  <link rel="shortcut icon" type="image/png" href="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/5b88c190-c344-45f4-907c-93df24d7d43e.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<style>
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* ——————————————————————————————————————————————
+   BACKGROUND AZUL + BOLINHAS
+—————————————————————————————————————————————— */
+
+
+/* Área interna do SFMC */
+.layout-canvas-g {
+  background-color: transparent !important;
+  padding: 0;
+  width: 100%;
+  border: none;
+}
+
+/* ——————————————————————————————————————————————
+   MOBILE
+—————————————————————————————————————————————— */
+@media only screen and (max-width: 600px) {
+
+  .bg-engie {
+    background-size: cover;
+    background-position: top center;
+    padding: 25px 20px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ——————————————————————————————————————————————
+     ÁREA PRINCIPAL – APENAS COLUNA AZUL (SEM IMAGEM)
+—————————————————————————————————————————————— -->
+<div class="bg-engie">
+
+    <div class="layout layout-canvas-g">
+        <div class="section">
+            <div class="columns col1">
+                <div data-type="slot" data-key="col1" data-label="Drop blocks or content here"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ——————————————————————————————————————————————
+     JS – Validação SmartCapture
+—————————————————————————————————————————————— -->
+<script>
+const telefoneInput = document.getElementById("Telefone");
+let erroRepetido = false;
+
+telefoneInput.addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, "");
+    if (this.value.length > 11) this.value = this.value.substring(0, 11);
+
+    if (this.value.length >= 11) {
+        const ddd = this.value.substring(0, 2);
+        const restante = this.value.substring(2);
+
+        if (/^(\d)\1{8}$/.test(restante)) {
+            erroRepetido = true;
+            this.value = ddd;
+            alert("O número após o DDD não pode conter 9 dígitos repetidos.");
+        }
+    }
+});
+
+telefoneInput.addEventListener("blur", function () {
+    if (erroRepetido) {
+        erroRepetido = false;
+        return;
+    }
+    if (this.value.length !== 11) {
+        alert("O telefone deve conter exatamente 11 números.");
+        this.value = "";
+    }
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.querySelector("#smartcapture-block-6ioguyaitjt");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+
+        const tel = document.getElementById("Telefone").value.trim();
+        if (tel.length !== 11) {
+            e.preventDefault();
+            alert("Por favor, preencha seu telefone corretamente.");
+            return false;
+        }
+
+        setTimeout(function () {
+
+            form.innerHTML = `
+                <div style="font-size:18px; margin-left: -35px; color:#ffffff; padding:25px;">
+                    <strong>Agradecemos seu interesse<br> em ser parceiro da ENGIE.<br></strong><br>
+                    Em breve, nossa equipe <br>entrará em contato com você!
+                </div>
+            `;
+
+        }, 300);
+    });
+});
+</script>
+
+</body>
+</html>

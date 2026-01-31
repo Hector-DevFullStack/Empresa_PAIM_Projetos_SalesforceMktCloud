@@ -1,0 +1,273 @@
+%%[
+SET @nome = AttributeValue("FirstName")
+IF EMPTY(@nome) THEN
+    SET @nome = "Olá"
+ENDIF 
+]%%
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta charset="UTF-8" />
+<title>ENGIE - Atualização de dados no Energy Place</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google Fonts (somente clientes que suportam irão carregar) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+
+<style type="text/css">
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+    background-color: #ffffff;
+  }
+
+  table { border-collapse: collapse !important; }
+
+  img {
+    border: 0;
+    height: auto;
+    line-height: 100%;
+    outline: none;
+    text-decoration: none;
+    max-width: 100%;
+    display: block;
+  }
+
+  p, a, td, h1, h2 {
+    font-family: 'Lato', Arial, Helvetica, sans-serif !important;
+  }
+
+  .container {
+    width: 647px !important;
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #ffffff;
+  }
+
+  @media only screen and (max-width: 480px) {
+    .container {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .mobile-padding { padding: 20px 25px !important; }
+    .mobile-hide { display: none !important; }
+    .mobile-center { text-align: center !important; }
+  }
+
+  h2 {
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    margin: 0;
+  }
+
+  p {
+    font-size: 15px !important;
+    line-height: 22px !important;
+    margin: 0;
+  }
+
+  a {
+    font-weight: 900 !important;
+    font-size: 16px !important;
+    text-decoration: none;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Tag de rastreamento -->
+<custom name="opencounter" type="tracking"/>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f5f5f5">
+<tr>
+<td align="center">
+
+<!-- Container -->
+<table width="640" border="0" cellspacing="0" cellpadding="0" class="container">
+
+<!-- LOGO -->
+<tr>
+  <td align="center" style="padding:20px 0;">
+    <img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/0bbeceaf-904a-426b-bdf3-c1a16cc3ed45.png" alt="ENGIE" />
+  </td>
+</tr>
+
+<!-- HERO -->
+<tr>
+  <td background="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/1ce7a314-8d66-4963-a732-37819a14c50a.png"
+      style="background-size: cover; background-position: center; padding: 64px 43px;">
+
+    <h2 style="color:#ffffff; text-transform:uppercase; line-height:25px;">
+      MAIS ECONOMIA,<br>
+      PREVISIBILIDADE E<br>
+      SUSTENTABILIDADE<br>
+      PARA SUA EMPRESA.
+    </h2>
+
+    <!-- Botão -->
+    <table cellspacing="0" cellpadding="0" style="margin-top:25px;">
+      <tr>
+        <td bgcolor="#00AAFF" style="padding:12px 28px;">
+          <a href="%%=RedirectTo('https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/')=%%"
+             style="color:#ffffff;">
+            SIMULE AGORA
+          </a>
+        </td>
+      </tr>
+    </table>
+
+  </td>
+</tr>
+
+<!-- Bloco branco -->
+<tr>
+<td class="mobile-padding" style="padding:60px; color:#333333; background:#fff;">
+
+  <p>Olá %%Nome%%,</p><br>
+
+  <p>Na ENGIE, trabalhamos para liderar a transição para uma economia neutra<br>
+     em carbono com <strong>soluções que unem eficiência e sustentabilidade</strong>.</p><br>
+
+  <p>Referência nacional em <strong>geração de energia 100% renovável e com mais de 
+    25 anos de experiência no setor energético brasileiro,</strong><br> estamos presentes no Mercado Livre de Energia desde o seu início no país.</p><br>
+
+  <p>Por isso, ficamos à disposição para acompanhar sua empresa nessa jornada<br>
+    com mais <strong>segurança e confiabilidade</strong>.</p>
+
+</td>
+</tr>
+
+<!-- Bloco azul -->
+<tr>
+<td bgcolor="#1c2a63" class="mobile-padding" style="padding:40px 60px; color:#ffffff;">
+
+  <h2>Por que o Mercado Livre de Energia é a melhor opção?</h2><br>
+
+  <p>No Mercado Livre de Energia, sua empresa pode escolher o fornecedor,<br>
+     negociar condições do contrato e economizar na conta de luz, além<br>
+     de ter a possibilidade de contratar energia de fontes 100% renováveis<br>
+     com certificação..</p>
+
+  <ul style="margin:15px 0 0 20px; padding:0;">
+    <li style="margin-bottom:12px;">Mais economia: preços competitivos que permitem economia até<br>
+3 contas de luz ao ano em comparação ao Mercado Regulado.</li>
+    <li style="margin-bottom:12px;">Mais previsibilidade: contratos com preços, prazo e<br>
+volume negociados.</li>
+    <li>Gestão fácil de energia: ferramentas que<br>
+permitem gerenciar informações em poucos cliques.</li>
+  </ul>
+
+</td>
+</tr>
+
+<!-- Bloco CTA Final -->
+<tr>
+<td class="mobile-padding" style="padding:35px; background:#fff; text-align:center; color:#0E1229;">
+
+  <h2>Quer descobrir na prática?</h2>
+
+  <p style="margin-bottom:25px;">
+    Em menos de 1 minuto você descobre o potencial de economia do seu CNPJ.
+  </p>
+
+  <table cellspacing="0" cellpadding="0" align="center">
+    <tr>
+      <td bgcolor="#00AAFF" style="padding:12px;">
+        <a href="%%=RedirectTo('https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/')=%%"
+           style="color:#ffffff;">
+          SIMULE AGORA
+        </a>
+      </td>
+    </tr>
+  </table>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank">
+                  <img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/cd43db7b-ec11-48fe-a0ad-5ca8eb4c8e82.png"
+                       alt="Logo ENGIE" style="width:80px; display:block;" />
+                </a>
+              </td>
+            </tr>
+
+            <tr><td style="height:35px;">&nbsp;</td></tr>
+            <tr>
+              <td align="center">
+                <table role="presentation" style="width:450px; max-width:90%;">
+                  <tr><td style="border-bottom:1px solid #ccc; height:1px;">&nbsp;</td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td style="height:40px;">&nbsp;</td></tr>
+
+            <tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank"
+                   style="font-size:14px; font-weight:bold; color:#009de9;">engie.com.br</a>
+              </td>
+            </tr>
+
+            <tr><td style="height:15px;">&nbsp;</td></tr>
+
+            <tr>
+              <td align="center">
+                <table role="presentation" style="width:210px;">
+                  <tr align="center">
+                    <td><a href="https://www.facebook.com/engiebrasil" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/fc78dce1-1fce-4b82-88c3-63ba9266cc88.png" width="32" alt="Facebook" /></a></td>
+                    <td><a href="https://www.instagram.com/engiebrasil" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/61680904-363c-4258-8c59-258b18efd465.png" width="32" alt="Instagram" /></a></td>
+                    <td><a href="https://www.youtube.com/channel/UCLk-Odz551_0tRgjoR8yfhw" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/244a681f-a8ba-402e-966c-0056bc3dc603.png" width="32" alt="YouTube" /></a></td>
+                    <td><a href="https://www.linkedin.com/showcase/mercado-livre-de-energia/" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/fc8f6fbc-345f-4c31-8957-62e79f650830.png" width="32" alt="LinkedIn" /></a></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td style="height:20px;">&nbsp;</td></tr>
+
+            <tr>
+              <td align="center" style="padding:0 24px;">
+                <p style="font-size:11px; color:#959595; line-height:15px; margin:0;">
+                  Este e-mail está sendo enviado por: %%Member_Busname%% <br />
+                  %%Member_Addr%%, %%Member_City%%, %%Member_State%%, %%Member_PostalCode%% %%Member_Country%%
+                </p>
+                <div style="height:10px;">&nbsp;</div>
+                <a href="http://www.exacttarget.com/privacy-policy" target="_blank"
+                   style="font-size:12px; color:#959595; text-decoration:none; font-weight:bold;">
+                   Declarações de Privacidade
+                </a>
+                <div style="height:10px;">&nbsp;</div>
+                <p style="font-size:11px; color:#959595; line-height:15px; margin:0;">
+                  Se preferir não receber mais nossos e-mails, você pode cancelar sua inscrição
+                  <a href="%%profile_center_url%%" target="_blank"
+                     style="font-size:12px; color:#959595; text-decoration:none; font-weight:bold;">clicando aqui</a>.
+                </p>
+              </td>
+            </tr>
+
+            <tr><td style="height:24px;">&nbsp;</td></tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Pixel de abertura -->
+      <tr>
+        <td align="center">
+          <custom name="opencounter" type="tracking"></custom>
+        </td>
+      </tr>
+
+    </table> 
+</body>
+</html>

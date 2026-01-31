@@ -1,0 +1,197 @@
+%%[
+SET @nome = AttributeValue("FirstName")
+IF EMPTY(@nome) THEN
+  SET @nome = "{nome}"
+ENDIF
+]%%
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>ENGIE - Layout 01</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <style type="text/css">
+    body { width:100% !important; margin:0; padding:0; background-color:#ffffff; }
+    table { border-collapse: collapse !important; background-color:#ffffff; }
+    img { border:0; height:auto; outline:none; text-decoration:none; display:block; }
+    p { margin:0; padding:0; }
+    a { text-decoration:none; }
+    .container { width:640px !important; max-width:640px; margin:0 auto; background-color:#ffffff; }
+    .hero-title { color:#ffffff; font-family:'Lato', Arial, Helvetica, sans-serif; font-weight:900; font-size:26px; line-height:35px; text-transform:uppercase; letter-spacing:0; vertical-align:middle; margin:0; }
+    .cta-btn a { font-family:'Lato', Arial, Helvetica, sans-serif; font-weight:900; font-size:16px; color:#ffffff; }
+    @media only screen and (max-width:480px){ .container{width:100% !important; max-width:100% !important;} .mobile-padding{padding:20px 24px !important;} }
+  </style>
+</head>
+<body>
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff">
+    <tr>
+      <td align="center">
+        <table width="640" border="0" cellspacing="0" cellpadding="0" class="container">
+          <img src="./Logo.png" alt="ENGIE" width="160" />
+          <!-- <tr>
+             <td align="center" style="padding:18px 0 10px; background-color:#f1f2f3;">
+              <img src="./" alt="ENGIE" width="160" /> 
+            </td>
+          </tr> -->
+          <!-- Hero com imagem de fundo e título -->
+          <tr>
+  <td background="./bg.png"
+      style="background-size:cover;
+             background-position:center;
+             padding:20px 20px 150px 20px;">
+             
+    <h2 class="hero-title">
+      TRANSIÇÃO <br/>
+      ENERGÉTICA <br/>
+      COM SEGURANÇA <br/>
+      E IMPACTO REAL.
+    </h2>
+
+    <!-- CTA hero -->
+    <table cellspacing="0" cellpadding="0" style="margin-top:22px;">
+    </table>
+
+  </td>
+</tr>
+<!-- Faixa de gradiente -->
+          <tr>
+            <td align="left" style="padding:0; line-height:0; font-size:0; background-color:#ffffff;">
+              <table width="640" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td height="18" align="left" valign="bottom" style="height:18px;">
+                    <img src="./degradê.png" alt="faixa gradiente" width="640" height="18" />
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Bloco branco de texto -->
+          <tr>
+            <td class="mobile-padding" style="padding:35px; background-color:#ffffff; color:#333333; font-family:'Lato', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px;">
+              <p>%%=v(@nome)=%%, transição energética é mais do que trocar a fonte de energia. É planejar, executar e comprovar resultados ao longo do tempo. É por isso que migrar para o Mercado Livre de Energia é uma decisão estratégica para o seu negócio.</p>
+              <p style="margin-top:16px;">Com a ENGIE, você conta com <strong>acompanhamento especializado</strong> ao longo dessa jornada.</p>
+            </td>
+          </tr>
+          <!-- Bloco azul com lista + imagem lateral -->
+          <tr>
+            <td>
+              <table width="640" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <!-- Coluna esquerda (texto) -->
+                  <td width="380" bgcolor="#01A0E4" class="mobile-padding" style="padding:24px; color:#ffffff; font-family:'Lato', Arial, Helvetica, sans-serif;">
+                    <h2 style="font-family:'Lato', Arial, Helvetica, sans-serif; font-weight:900; font-size:22px; line-height:28px; margin:0 0 12px;">Por que avançar agora?</h2>
+                    <ul style="margin:0; padding-left:18px;">
+                      <li style="margin-bottom:10px; line-height:22px;">Competitividade: menor exposição a volatilidade e bandeiras tarifárias.</li>
+                      <li style="margin-bottom:10px; line-height:22px;">Governança e reputação: acesso a contratos e certificados de energia renovável para compensar emissões (ENGIE-REC e I-RECs).</li>
+                      <li style="line-height:22px;">Gestão contínua e relatórios transparentes.</li>
+                    </ul>
+                  </td>
+                  <!-- Coluna direita (imagem) -->
+                  <td width="260" bgcolor="#ffffff" align="right" style="padding:0;">
+                    <img src="./okkk.png" alt="Imagem complementar" width="256" style="margin:0;" />
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- CTA final -->
+          <tr>
+            <td class="mobile-padding" style="padding:32px; background-color:#ffffff; text-align:center; color:#0E1229; font-family:'Lato', Arial, Helvetica, sans-serif;">
+              <h2 style="font-family:'Lato', Arial, Helvetica, sans-serif; font-weight:900; font-size:20px; line-height:28px; margin:0 0 14px;">Coloque números nessa decisão e<br/>avalie seu cenário com o simulador.</h2>
+              <table cellspacing="0" cellpadding="0" align="center" style="margin-top:6px;">
+                <tr>
+                  <td bgcolor="#00AAFF" class="cta-btn" style="padding:12px 20px; border-radius:4px;">
+                    <a href="%%=RedirectTo('https://www.engie.com.br/produtos-engie/mercado-livre-de-energia/simulador-de-economia-de-energia/')=%%">FAÇA UMA SIMULAÇÃO GRATUITA</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <!-- FOOTER -->
+<tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank">
+                  <img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/cd43db7b-ec11-48fe-a0ad-5ca8eb4c8e82.png"
+                       alt="Logo ENGIE" style="width:80px; display:block;" />
+                </a>
+              </td>
+            </tr>
+
+            <tr><td style="height:35px;">&nbsp;</td></tr>
+            <tr>
+              <td align="center">
+                <table role="presentation" style="width:450px; max-width:90%;">
+                  <tr><td style="border-bottom:1px solid #ccc; height:1px;">&nbsp;</td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td style="height:40px;">&nbsp;</td></tr>
+
+            <tr>
+              <td align="center">
+                <a href="https://www.engie.com.br" target="_blank"
+                   style="font-size:14px; font-weight:bold; color:#009de9;">engie.com.br</a>
+              </td>
+            </tr>
+
+            <tr><td style="height:15px;">&nbsp;</td></tr>
+
+            <tr>
+              <td align="center">
+                <table role="presentation" style="width:210px;">
+                  <tr align="center">
+                    <td><a href="https://www.facebook.com/engiebrasil" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/fc78dce1-1fce-4b82-88c3-63ba9266cc88.png" width="32" alt="Facebook" /></a></td>
+                    <td><a href="https://www.instagram.com/engiebrasil" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/61680904-363c-4258-8c59-258b18efd465.png" width="32" alt="Instagram" /></a></td>
+                    <td><a href="https://www.youtube.com/channel/UCLk-Odz551_0tRgjoR8yfhw" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/244a681f-a8ba-402e-966c-0056bc3dc603.png" width="32" alt="YouTube" /></a></td>
+                    <td><a href="https://www.linkedin.com/showcase/mercado-livre-de-energia/" target="_blank"><img src="https://image.energia.engie.com.br/lib/fe2b117473640478711d73/m/1/fc8f6fbc-345f-4c31-8957-62e79f650830.png" width="32" alt="LinkedIn" /></a></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td style="height:20px;">&nbsp;</td></tr>
+
+            <tr>
+              <td align="center" style="padding:0 24px;">
+                <p style="font-size:11px; color:#959595; line-height:15px; margin:0;">
+                  Este e-mail está sendo enviado por: %%Member_Busname%% <br />
+                  %%Member_Addr%%, %%Member_City%%, %%Member_State%%, %%Member_PostalCode%% %%Member_Country%%
+                </p>
+                <div style="height:10px;">&nbsp;</div>
+                <a href="http://www.exacttarget.com/privacy-policy" target="_blank"
+                   style="font-size:12px; color:#ffffff; text-decoration:none; font-weight:bold;">
+                   Declarações de Privacidade
+                </a>
+                <div style="height:10px;">&nbsp;</div>
+                <p style="font-size:11px; color:#ffffff; line-height:15px; margin:0;">
+                  Se preferir não receber mais nossos e-mails, você pode cancelar sua inscrição
+                  <a href="%%profile_center_url%%" target="_blank"
+                     style="font-size:12px; color:#ffffff; text-decoration:none; font-weight:bold;">clicando aqui</a>.
+                </p>
+              </td>
+            </tr>
+
+            <tr><td style="height:24px;">&nbsp;</td></tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Pixel de abertura -->
+      <tr>
+        <td align="center">
+          <custom name="opencounter" type="tracking"></custom>
+        </td>
+      </tr>
+
+    </table> 
+  </table>
+</body>
+</html>
